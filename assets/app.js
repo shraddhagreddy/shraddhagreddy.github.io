@@ -93,7 +93,7 @@ $("#fun-grid").append(
 const grid = $("#project-grid");
 const cards = new Map();
 const badgeFor = (p) => (p.links.demo ? "Live demo" : p.team ? "Team project" : null);
-const plainSummary = (p) => p.summary.replace(/^Team project: /, "");
+const plainSummary = (p) => { const t = p.summary.replace(/^Team project: /, ""); return t[0].toUpperCase() + t.slice(1); };
 const kickerFor = (p) => `${p.team ? "Team project" : "Personal project"} · ${p.tracks[0]}`;
 // Each dark card gets its own soft colour in the corner.
 const TINTS = ["rgba(224,69,123,0.6)", "rgba(168,85,247,0.55)", "rgba(244,114,166,0.5)", "rgba(56,189,248,0.4)", "rgba(251,146,60,0.45)", "rgba(52,211,153,0.4)"];
