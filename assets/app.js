@@ -136,6 +136,9 @@ function setFilter({ track = filterState.track, skill = filterState.skill }) {
   if (skill) {
     note.append(`${shown} project${shown === 1 ? " uses" : "s use"} ${skillById[skill].label}.`,
       el("button", { class: "link-btn", type: "button", onclick: () => setFilter({ skill: null }) }, "Clear"));
+  } else if (track !== "All") {
+    note.append(`Showing ${shown} ${track} project${shown === 1 ? "" : "s"}.`,
+      el("button", { class: "link-btn", type: "button", onclick: () => setFilter({ track: "All" }) }, "Show all"));
   }
   net?.highlightSkill(skill);
 }
