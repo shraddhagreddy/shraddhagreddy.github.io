@@ -2,6 +2,7 @@
 export const profile = {
   name: "Shraddha Girish Reddy",
   short: "Shraddha",
+  title: "AI Engineer",
   headline: "I build machine learning systems people can actually use.",
   intro:
     "Final-year Master of IT (Artificial Intelligence) student at UNSW Sydney. I turn models into working products: clean APIs, web apps and honest evaluation.",
@@ -24,6 +25,7 @@ export const skills = [
   { id: "recsys", label: "Recommender systems", group: "ml" },
   { id: "cv", label: "Computer vision", group: "ml" },
   { id: "nlp", label: "NLP", group: "ml" },
+  { id: "lora", label: "LoRA / PEFT", group: "ml" },
   { id: "flask", label: "Flask", group: "eng" },
   { id: "streamlit", label: "Streamlit", group: "eng" },
   { id: "docker", label: "Docker", group: "eng" },
@@ -52,7 +54,26 @@ export const projects = [
     featured: true,
   },
   {
+    id: "ner",
+    team: true,
+    title: "Biomedical Disease NER",
+    emoji: "🧬",
+    summary: "Team project: finding disease names in medical research text with BERT, BioBERT and PubMedBERT.",
+    details: [
+      "Built as a team for COMP9444 (Neural Networks and Deep Learning) at UNSW. We compared general and biomedical language models on the NCBI Disease corpus.",
+      "My parts: the BioBERT model, which scored best at 88.1% entity F1 averaged over 3 seeds, and class-weighted training for PubMedBERT.",
+      "LoRA fine-tuning: trained 0.27% of PubMedBERT's weights in about 7 minutes and still reached 86.3% F1.",
+      "Tested the models on a second dataset (BC5CDR) with no retraining, to see how well they carry over to new text.",
+      "Relation extraction: a BiomedBERT classifier that reads abstracts and finds 'this drug caused this disease' links, with error analysis on what it misses.",
+    ],
+    skills: ["python", "pytorch", "transformers", "nlp", "lora"],
+    tracks: ["AI / ML", "Data science"],
+    links: { code: "https://github.com/shraddhagreddy/comp9444-biomedical-ner" },
+    featured: true,
+  },
+  {
     id: "comments",
+    team: true,
     title: "AI Code Comment Generator",
     emoji: "💬",
     summary: "Team project: CodeT5 models that write comments for Python, C++ and Java code.",
@@ -128,4 +149,14 @@ export const experience = [
     org: "Undergraduate degree",
     text: "Foundations in algorithms, systems and software engineering.",
   },
+];
+
+// Things I love outside of code. Shown in the "Fun" section.
+export const fun = [
+  { emoji: "📚", title: "Reading", text: "Always halfway through a book." },
+  { emoji: "🎀", title: "Fashion and design", text: "Where my love of clean, pretty interfaces comes from." },
+  { emoji: "📸", title: "Instagram and aesthetics", text: "I notice colour, light and layout everywhere." },
+  { emoji: "☕", title: "Café hunting", text: "Always on the lookout for a new café." },
+  { emoji: "🎧", title: "Music", text: "A playlist for every kind of coding session." },
+  { emoji: "🏃‍♀️", title: "Running", text: "Training for my first half marathon." },
 ];

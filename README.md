@@ -2,20 +2,21 @@
 
 My portfolio site: **[shraddhagreddy.github.io](https://shraddhagreddy.github.io)**
 
-The hero is a small interactive "neural network". Each large node is a project and each small node is a skill, linked to the projects that use it. You can drag nodes around, click a project to open it, or click a skill to filter the project list. Signals travel along the connections, and **⚡ Fire the network** sends one down every edge.
+The landing screen works like a chat. Ask a question, or tap one of the five quick buttons (Me, Projects, Skills, Fun, Contact), and the page opens a chat view that answers with rich cards: a profile card, a carousel of project cards, grouped skills and contact details. Each project card opens a detail window with what I built, the technologies and links to the code or a live demo. Below the landing screen, the full portfolio is there for anyone who prefers to scroll.
 
 ## Features
 
-- **Force-directed network** drawn on `<canvas>` with a small hand-written physics simulation (repulsion, springs, damping). No graph library.
+- **Ask me anything:** a small keyword matcher over the site's own data picks the right answer, with project-specific questions ("tell me about the biomedical NER") going straight to that project.
+- **Chat view** with the input and quick questions pinned to the bottom, a toggle to hide them, and <kbd>Esc</kbd> to go back.
+- **Skills map:** a force-directed network drawn on `<canvas>` with a small hand-written physics simulation (repulsion, springs, damping). Drag the nodes, click a project to open it, or click a skill to filter the projects. No graph library.
 - **Command menu:** press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> (or <kbd>/</kbd>) to jump to any project, section, link or skill filter.
 - **Filters** by role (AI/ML, data science, software, product, operations) and by skill.
-- **Light and dark themes**, remembered between visits, defaulting to your system setting.
-- **Accessible:** everything in the canvas is also in plain HTML below it, the site works with a keyboard, and animations switch off when your system asks for reduced motion.
+- **Accessible:** everything in the chat and the canvas is also in plain HTML, the site works with a keyboard, and animations switch off when your system asks for reduced motion.
 - **No build step and no dependencies:** plain HTML, CSS and JavaScript modules, served by GitHub Pages.
 
 ## Editing
 
-All content (profile, projects, skills and experience) lives in [`assets/data.js`](assets/data.js). Add a project there and it appears in the network, the project grid and the command menu.
+All content (profile, projects, skills, experience and interests) lives in [`assets/data.js`](assets/data.js). Add a project there and it appears in the chat answers, the project grid, the skills map and the command menu. Set `profile.avatar` to an image path to show a photo in place of the initials.
 
 ## Running locally
 
@@ -29,8 +30,8 @@ python3 -m http.server 8000
 ## Structure
 
 ```
-index.html          page structure
+index.html          page structure: landing screen, portfolio sections, chat view
 assets/data.js      all the content
-assets/app.js       network simulation, filters, project panel, command menu
-assets/styles.css   themes and layout
+assets/app.js       chat answers, project window, skills map, filters, command menu
+assets/styles.css   layout and styling
 ```

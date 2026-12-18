@@ -1,103 +1,171 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Shraddha Girish Reddy · AI/ML Engineer</title>
-  <meta name="description" content="Shraddha Girish Reddy: Master of IT (AI) student at UNSW Sydney building machine learning systems people can use. Projects, experience and contact." />
-  <meta property="og:title" content="Shraddha Girish Reddy · AI/ML Engineer" />
-  <meta property="og:description" content="Machine learning systems people can actually use. Explore the project network." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Shraddha Girish Reddy · AI Engineer</title>
+  <meta name="description" content="Shraddha Girish Reddy: AI engineer and Master of IT (AI) student at UNSW Sydney. Ask me about my projects, skills and experience." />
+  <meta property="og:title" content="Shraddha Girish Reddy · AI Engineer" />
+  <meta property="og:description" content="Machine learning systems people can actually use. Ask me anything." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0b0d17" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><circle cx='32' cy='32' r='28' fill='%237c5cff'/><text x='32' y='42' font-size='30' text-anchor='middle' fill='white' font-family='Arial'>S</text></svg>" />
+  <meta name="theme-color" content="#fafafa" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a0a0a'/><text x='32' y='42' font-size='28' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-weight='700'>SR</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="topbar">
-    <a class="brand" href="#top" aria-label="Back to top">S<span>.</span></a>
+    <a class="gh-pill" id="gh-pill" target="_blank" rel="noopener">
+      <span class="brand-mark" aria-hidden="true">SR</span>
+      <span>See my code on GitHub</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+    </a>
     <nav aria-label="Main">
       <a href="#projects">Projects</a>
-      <a href="#journey">Journey</a>
+      <a href="#journey">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
-    <div class="topbar-actions">
-      <button class="kbd-btn" id="open-palette" aria-label="Open command menu">
-        <span>Search</span><kbd>Ctrl</kbd><kbd>K</kbd>
-      </button>
-      <button class="icon-btn" id="theme-toggle" aria-label="Switch light or dark theme">◐</button>
-    </div>
+    <button class="icon-btn" id="open-palette" type="button" aria-label="Search (Ctrl or Cmd + K)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    </button>
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow" id="hero-location"></p>
-        <h1><span id="hero-name"></span><span class="type" id="hero-type" aria-hidden="true"></span></h1>
-        <p class="lede" id="hero-headline"></p>
-        <p class="intro" id="hero-intro"></p>
-        <ul class="role-chips" id="role-chips" aria-label="Roles I'm looking for"></ul>
-        <div class="cta">
-          <a class="btn primary" href="#projects">See my work</a>
-          <a class="btn" id="cta-github" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" id="cta-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+    <!-- Landing: big title, avatar, ask box and five quick questions -->
+    <section class="hero" id="hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="bg-word" aria-hidden="true">shraddha</div>
+
+      <div class="hero-inner">
+        <span class="logo" aria-hidden="true">SR</span>
+        <p class="hello">Hey, I'm <span id="hero-name"></span> <span class="wave" aria-hidden="true">👋</span></p>
+        <h1 id="hero-title"></h1>
+
+        <div class="stage" aria-hidden="true">
+          <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+          <div class="avatar" id="hero-avatar"></div>
         </div>
+
+        <form class="ask" data-ask autocomplete="off">
+          <label class="sr-only" for="ask-input">Ask me anything</label>
+          <input id="ask-input" type="text" placeholder="Ask me anything…" />
+          <button type="submit" aria-label="Ask">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div class="quick" id="ask-chips" aria-label="Quick questions"></div>
       </div>
 
-      <figure class="net-wrap">
-        <canvas id="net" role="img" aria-label="An interactive network linking my projects to the skills they use. The same information is listed in the Projects section."></canvas>
-        <figcaption class="net-hint">
-          <span>Drag the nodes. Click a project to open it, or a skill to filter.</span>
-          <button class="link-btn" id="fire">⚡ Fire the network</button>
-        </figcaption>
-        <div class="legend" aria-hidden="true">
-          <span><i class="dot project"></i>Project</span>
-          <span><i class="dot lang"></i>Language</span>
-          <span><i class="dot ml"></i>ML</span>
-          <span><i class="dot eng"></i>Engineering</span>
-        </div>
-      </figure>
+      <a class="scroll-cue" href="#projects">Or scroll for the full portfolio
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+      </a>
     </section>
 
     <section id="projects" class="section">
       <div class="section-head">
-        <h2>Projects</h2>
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2>Projects</h2>
+        </div>
         <div class="filters" id="filters" role="group" aria-label="Filter projects by role"></div>
       </div>
       <p class="filter-note" id="filter-note" aria-live="polite"></p>
       <div class="grid" id="project-grid"></div>
     </section>
 
+    <section id="skills" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">How it fits together</p>
+          <h2>Skills</h2>
+        </div>
+        <p class="hint">Drag the nodes. Click a project to open it, or a skill to filter the projects.</p>
+      </div>
+      <figure class="net-wrap">
+        <canvas id="net" role="img" aria-label="An interactive map linking my projects to the skills they use. The same information is in the Projects section."></canvas>
+      </figure>
+    </section>
+
     <section id="journey" class="section">
-      <h2>Journey</h2>
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Background</p>
+          <h2>Experience and education</h2>
+        </div>
+      </div>
       <ol class="timeline" id="timeline"></ol>
     </section>
 
+    <section id="fun" class="section">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Outside work</p>
+          <h2>A bit more about me</h2>
+        </div>
+      </div>
+      <div class="fun" id="fun-grid"></div>
+    </section>
+
     <section id="contact" class="section contact">
-      <h2>Let's talk</h2>
-      <p>I'm looking for graduate and early-career roles in Sydney. If you think I'd fit your team, I'd love to hear from you.</p>
+      <p class="eyebrow">Contact</p>
+      <h2>Let's work together</h2>
+      <p>I'm looking for graduate and early-career roles in AI/ML, data, software, product and operations in Sydney. If you think I'd fit your team, I'd love to hear from you.</p>
+      <p class="email" id="email-text"></p>
       <div class="cta">
-        <button class="btn primary" id="copy-email">Copy my email</button>
-        <a class="btn" id="mail-link">Email me</a>
+        <button class="btn primary" id="copy-email" type="button">Copy email</button>
         <a class="btn" id="contact-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" id="contact-github" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p>Built with plain HTML, CSS and JavaScript. No frameworks, no trackers. <a href="https://github.com/shraddhagreddy/shraddhagreddy.github.io">See the source</a>.</p>
+    <p>© <span id="year"></span> Shraddha Girish Reddy · Built with HTML, CSS and JavaScript · <a href="https://github.com/shraddhagreddy/shraddhagreddy.github.io">Source</a></p>
   </footer>
 
-  <!-- Project detail panel -->
+  <!-- Chat view: opens when someone asks a question -->
+  <section class="chat" id="chat" aria-label="Chat with Shraddha" hidden>
+    <header class="chat-top">
+      <button class="icon-btn" id="chat-back" type="button" aria-label="Back to the home page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      </button>
+      <span class="avatar small" id="chat-avatar" aria-hidden="true"></span>
+      <button class="icon-btn" id="chat-portfolio" type="button" aria-label="See the full portfolio">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      </button>
+    </header>
+    <div class="chat-scroll" id="chat-scroll">
+      <div class="thread" id="answer" aria-live="polite"></div>
+    </div>
+    <div class="dock">
+      <button class="toggle-quick" id="toggle-quick" type="button" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        <span>Hide quick questions</span>
+      </button>
+      <div class="quick row" id="dock-chips" aria-label="Quick questions"></div>
+      <form class="ask" data-ask autocomplete="off">
+        <label class="sr-only" for="chat-input">Ask me anything</label>
+        <input id="chat-input" type="text" placeholder="Ask me anything…" />
+        <button type="submit" aria-label="Ask">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+
   <dialog class="panel" id="panel" aria-labelledby="panel-title">
-    <button class="icon-btn close" id="panel-close" aria-label="Close">✕</button>
+    <button class="icon-btn close" id="panel-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
     <div id="panel-body"></div>
   </dialog>
 
-  <!-- Command palette -->
-  <dialog class="palette" id="palette" aria-label="Command menu">
-    <input id="palette-input" type="text" placeholder="Jump to a project, section or action…" autocomplete="off" aria-label="Search commands" />
+  <dialog class="palette" id="palette" aria-label="Search">
+    <input id="palette-input" type="text" placeholder="Jump to a project, section or skill…" autocomplete="off" aria-label="Search" />
     <ul id="palette-list" role="listbox"></ul>
     <p class="palette-foot"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
   </dialog>
