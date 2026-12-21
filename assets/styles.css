@@ -613,3 +613,148 @@ dialog::backdrop { background: rgba(10, 10, 10, 0.45); backdrop-filter: blur(6px
 @keyframes float-c { 50% { translate: 0 -6px; } }
 
 /* experience: a pink line draws across each row */
+
+/* ============================================================
+   iOS look: the system font, frosted glass, app-icon tiles,
+   grouped lists, a segmented control and Messages-style bubbles.
+   ============================================================ */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+  --page: #f2f2f7;
+  --ink: #1c1c1e;
+  --ink-2: #2c2c2e;
+  --muted: #6e6e73;
+  --faint: #aeaeb2;
+  --line: rgba(60, 60, 67, 0.14);
+  --line-2: rgba(60, 60, 67, 0.08);
+  --fill: rgba(118, 118, 128, 0.12);
+  --glass: rgba(255, 255, 255, 0.62);
+  --glass-strong: rgba(255, 255, 255, 0.8);
+  --glass-edge: rgba(255, 255, 255, 0.75);
+  --blur: saturate(180%) blur(24px);
+  --radius: 22px;
+  --shadow-sm: 0 1px 2px rgba(20, 10, 40, 0.05);
+  --shadow: 0 1px 2px rgba(20, 10, 40, 0.05), 0 12px 32px -14px rgba(60, 30, 90, 0.22);
+  --bubble-in: #e9e9eb;
+  --bubble-out: linear-gradient(160deg, #ff5ca8 0%, #e0457b 55%, #b04ae8 100%);
+}
+body { letter-spacing: -0.011em; font-feature-settings: normal;
+  background: var(--page) radial-gradient(120% 80% at 0% 0%, #ffe4f1 0%, transparent 55%) fixed,
+              radial-gradient(120% 80% at 100% 30%, #ece4ff 0%, transparent 55%) fixed,
+              radial-gradient(120% 80% at 30% 100%, #e0efff 0%, transparent 55%) fixed; }
+h1, h2, h3 { letter-spacing: -0.025em; }
+.hero h1 { letter-spacing: -0.04em; }
+.eyebrow { text-transform: uppercase; font-size: 0.74rem; font-weight: 600; letter-spacing: 0.04em; color: var(--muted); }
+
+/* frosted glass everywhere a card sits */
+.card, .fun-item, .net-wrap, .skill-group, .fun-card, .info-card, .panel .block, .timeline, .me-card {
+  background: var(--glass); border: 1px solid var(--glass-edge);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.card:hover, .fun-item:hover { border-color: var(--glass-edge); box-shadow: 0 1px 2px rgba(20,10,40,0.05), 0 22px 44px -18px rgba(60, 30, 90, 0.32); }
+.card:active, .fun-item:active, .quick button:active, .btn:active { transform: scale(0.97); }
+
+/* floating glass bar at the top */
+.topbar { inset: 10px 12px auto 12px; max-width: 1080px; margin: 0 auto; padding: 8px 10px; border-radius: 22px; border: 1px solid transparent; }
+.topbar.scrolled { background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-color: var(--glass-edge); box-shadow: var(--shadow); }
+.topbar nav a { font-weight: 500; }
+.topbar nav a:hover { background: var(--fill); }
+.gh-pill, .icon-btn { background: var(--glass-strong); border-color: var(--glass-edge); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+.brand-mark, .logo { background: linear-gradient(145deg, #ff6fb1, #e0457b 50%, #9b5cf6); box-shadow: 0 6px 14px -6px rgba(224, 69, 123, 0.7); }
+.logo { width: 44px; height: 44px; border-radius: 12px; font-size: 0.9rem; }
+
+/* the ask box as a Messages input */
+.ask { background: var(--glass-strong); border: 1px solid var(--glass-edge); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); padding: 5px 5px 5px 20px; }
+.ask:focus-within { border-color: var(--glass-edge); box-shadow: 0 0 0 4px rgba(224, 69, 123, 0.14), var(--shadow); }
+.ask button { width: 36px; height: 36px; }
+
+/* quick questions as app icons */
+.quick:not(.row) { gap: 14px; max-width: 420px; margin-top: 22px; }
+.quick:not(.row) button { aspect-ratio: auto; background: none; border: 0; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; gap: 7px; font-size: 0.78rem; color: var(--ink-2); }
+.quick:not(.row) button:hover { transform: translateY(-3px); box-shadow: none; }
+.quick:not(.row) button svg {
+  width: 60px; height: 60px; padding: 16px; border-radius: 15px; color: #fff; stroke-width: 2.1;
+  background: var(--tile, var(--grad)); box-shadow: 0 10px 20px -10px var(--tile-glow, rgba(224, 69, 123, 0.8)), inset 0 1px 0 rgba(255,255,255,0.35);
+  transition: transform 0.2s cubic-bezier(.2,.8,.2,1);
+}
+.quick:not(.row) button:hover svg { color: #fff; transform: scale(1.06); }
+.quick button:nth-child(1) { --tile: linear-gradient(160deg, #ff8ac2, #e0457b); --tile-glow: rgba(224, 69, 123, 0.85); }
+.quick button:nth-child(2) { --tile: linear-gradient(160deg, #6cc3ff, #2f7cf6); --tile-glow: rgba(47, 124, 246, 0.8); }
+.quick button:nth-child(3) { --tile: linear-gradient(160deg, #c49bff, #8b5cf6); --tile-glow: rgba(139, 92, 246, 0.8); }
+.quick button:nth-child(4) { --tile: linear-gradient(160deg, #ffc46b, #ff8a3d); --tile-glow: rgba(255, 138, 61, 0.8); }
+.quick button:nth-child(5) { --tile: linear-gradient(160deg, #6fe3a0, #22b863); --tile-glow: rgba(34, 184, 99, 0.8); }
+@media (max-width: 420px) { .quick:not(.row) button svg { width: 52px; height: 52px; padding: 14px; border-radius: 13px; } }
+.quick.row button { background: var(--glass-strong); border-color: var(--glass-edge); }
+
+/* chat: a Messages-style conversation */
+.chat { background: var(--page) radial-gradient(120% 60% at 50% 0%, #ffe4f1 0%, transparent 60%); }
+.chat-top { position: relative; z-index: 2; background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-bottom: 1px solid var(--line-2); padding-top: 10px; padding-bottom: 8px; }
+.chat-who { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.chat-who .avatar.small { width: 44px; }
+.chat-name { display: inline-flex; align-items: center; gap: 2px; font-size: 0.74rem; font-weight: 500; color: var(--ink-2); }
+.chat-name svg { font-size: 0.7rem; color: var(--faint); }
+.thread { gap: 10px; padding-top: 10px; }
+.msg-q {
+  position: relative; max-width: 75%; background: var(--bubble-out); color: #fff;
+  border-radius: 20px; padding: 8px 14px; font-size: 1rem; line-height: 1.35; margin-bottom: 4px;
+  box-shadow: 0 6px 16px -10px rgba(224, 69, 123, 0.8);
+}
+.msg-q::after { content: ""; position: absolute; right: -5px; bottom: 0; width: 14px; height: 16px; background: #b84ae0; clip-path: path("M0 0 C 0 9, 5 14, 14 16 C 6 16, 2 14, 0 12 Z"); }
+.msg-a { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.msg-a > p {
+  margin: 0; max-width: 82%; background: var(--bubble-in); color: var(--ink);
+  border-radius: 20px; padding: 8px 14px; font-size: 1rem; line-height: 1.4;
+}
+.msg-a > p:last-of-type { border-bottom-left-radius: 6px; }
+.msg-a > :not(p) { align-self: stretch; }
+.msg-a > .follow { align-self: flex-start; margin-top: 6px; }
+.thinking { background: var(--bubble-in); border: 0; border-radius: 20px 20px 20px 6px; }
+.thinking span { background: #8e8e93; opacity: 0.4; }
+.follow button { background: var(--glass-strong); border: 1px solid rgba(224, 69, 123, 0.25); color: var(--accent-ink); border-radius: 999px; }
+.follow button:hover { background: #fff; }
+.dock { background: linear-gradient(to top, var(--page) 60%, transparent); }
+
+/* projects filter as a segmented control */
+.filters { background: var(--fill); border-radius: 10px; padding: 2px; gap: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.filters::-webkit-scrollbar { display: none; }
+.filters button { background: transparent; border: 0; border-radius: 8px; padding: 6px 14px; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.filters button:hover { border: 0; background: rgba(255,255,255,0.5); }
+.filters button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 3px 8px rgba(0,0,0,0.12), 0 3px 1px rgba(0,0,0,0.04); }
+
+/* tags and badges as iOS pills */
+.tag, .pill { background: var(--fill); border: 0; border-radius: 999px; padding: 3px 10px; }
+.badge { background: var(--glass-strong); border-color: var(--glass-edge); }
+.icon-tile { border-radius: 12px; color: #fff; background: linear-gradient(160deg, #ff8ac2, #e0457b); box-shadow: 0 6px 14px -8px rgba(224, 69, 123, 0.9); }
+
+/* experience as a grouped list, like Settings */
+.timeline { padding: 0 20px; border-top: 1px solid var(--glass-edge); }
+.timeline li { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.timeline li:last-child { border-bottom: 0; }
+
+/* buttons */
+.btn { border-radius: 14px; background: var(--glass-strong); border-color: var(--glass-edge); font-weight: 600; padding: 11px 20px; }
+.btn:hover { background: #fff; border-color: var(--glass-edge); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 10px 20px -12px rgba(224, 69, 123, 0.9); }
+.btn.primary:hover { background: #d23a6f; }
+.links .primary { background: var(--accent); border-color: var(--accent); }
+
+/* project details slide up like a sheet */
+.panel { background: rgba(242, 242, 247, 0.9); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-radius: 30px; }
+.panel::before { content: ""; position: sticky; top: 8px; display: block; width: 38px; height: 5px; margin: 8px auto -13px; border-radius: 3px; background: rgba(60,60,67,0.25); z-index: 3; }
+.panel .close { background: var(--fill); color: var(--muted); border-color: transparent; }
+.panel .close:hover { background: rgba(118,118,128,0.2); color: var(--ink); }
+.panel[open] { animation: sheet 0.42s cubic-bezier(.2,.9,.2,1); }
+@keyframes sheet { from { opacity: 0.4; transform: translateY(40px) scale(0.98); } }
+@media (max-width: 640px) {
+  .panel { width: 100vw; max-height: 92vh; margin: auto 0 0; border-radius: 30px 30px 0 0; }
+}
+
+/* search as a glass spotlight */
+.palette { background: var(--glass-strong); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); border-radius: 18px; border: 1px solid var(--glass-edge); }
+.palette input { background: transparent; }
+.palette li[aria-selected="true"] { background: var(--accent); color: #fff; }
+.palette li[aria-selected="true"] .kind { color: rgba(255,255,255,0.8); }
+
+.footer { border-top: 0; }
+@media (prefers-reduced-motion: reduce) { .panel[open] { animation: none; } }
