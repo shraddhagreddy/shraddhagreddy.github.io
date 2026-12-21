@@ -1,6 +1,5 @@
 import { profile, skills, projects, experience, fun, resume } from "./data.js";
 import { reply, EXAMPLES } from "./brain.js";
-import { AVATAR_SVG } from "./avatar.js";
 import { startMotion } from "./motion.js";
 import { ART } from "./art.js";
 
@@ -54,13 +53,9 @@ const icon = (name) => {
    Static content
    ============================================================ */
 const initials = profile.name.split(" ").filter(Boolean).map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("");
-// Show a photo if profile.avatar is set in data.js, otherwise soft initials.
-const avatarFace = () => {
-  if (profile.avatar) return el("img", { src: profile.avatar, alt: "" });
-  const face = el("span", { class: "face" });
-  face.innerHTML = AVATAR_SVG;
-  return face;
-};
+// My own emoji avatar (assets/memoji.jpg), loaded next to this script.
+const MEMOJI = new URL("./memoji.jpg", import.meta.url).href;
+const avatarFace = () => el("img", { class: "memoji", src: profile.avatar || MEMOJI, alt: "" });
 
 $("#hero-name").textContent = profile.short;
 $("#hero-title").textContent = profile.title;
