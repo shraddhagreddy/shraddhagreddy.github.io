@@ -62,6 +62,8 @@ const avatarFace = () => {
   return face;
 };
 
+$("#hero-name").textContent = profile.short;
+$("#hero-title").textContent = profile.title;
 $("#hero-avatar").append(avatarFace());
 $("#chat-avatar").append(avatarFace());
 $("#gh-pill").href = profile.github;

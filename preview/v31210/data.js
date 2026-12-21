@@ -190,13 +190,13 @@ export const experience = [
     when: "Feb to Aug 2025",
     title: "Intern, network infrastructure and automation",
     org: "Nokia, Sydney",
-    text: "Worked on network infrastructure and automation.",
+    text: "Telecom data analysis, test automation fixes and IPv4/IPv6 firewall validation.",
   },
   {
-    when: "Earlier",
+    when: "2021 to 2025",
     title: "Bachelor of Engineering, Computer Science and Engineering",
-    org: "Undergraduate degree",
-    text: "Foundations in algorithms, systems and software engineering.",
+    org: "BMS Institute of Technology and Management, Bengaluru",
+    text: "Graduated with a CGPA of 9.42 out of 10.",
   },
 ];
 
