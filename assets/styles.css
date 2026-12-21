@@ -500,18 +500,6 @@ dialog::backdrop { background: rgba(10, 10, 10, 0.45); backdrop-filter: blur(6px
 .spark.s3 { left: 22%; bottom: 14%; width: 9px; height: 9px; animation-delay: -2s; } .spark.s4 { right: 20%; bottom: 20%; animation-delay: -0.5s; }
 @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 50% { opacity: 1; transform: scale(1) rotate(45deg); } }
 
-/* the illustrated avatar */
-.face { display: block; width: 100%; height: 100%; }
-.face svg { display: block; width: 100%; height: 100%; stroke: none; overflow: visible; }
-.avatar .face svg { transform: translateY(6%); }
-.girl-head { transform-box: view-box; transform-origin: 100px 150px; animation: tilt 7s ease-in-out infinite; }
-.girl-eyes { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
-@keyframes tilt { 0%, 60%, 100% { transform: rotate(0deg); } 70% { transform: rotate(-5deg); } 82% { transform: rotate(3deg); } }
-@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
-.avatar.small { background: radial-gradient(circle at 30% 25%, #fdf2f8, #fbcfe8 45%, #f0abfc); }
-.me-photo { background: radial-gradient(circle at 30% 25%, #fdf2f8 0%, #fbcfe8 45%, #f0abfc 100%); }
-.me-photo .face svg { transform: translateY(8%); }
-
 /* chat: thinking dots, follow-up questions, cards popping in */
 .thinking { display: inline-flex; gap: 5px; padding: 12px 16px; border-radius: 18px 18px 18px 6px; background: var(--bg); border: 1px solid var(--line); }
 .thinking span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: 0.35; animation: dots 1s ease-in-out infinite; }
@@ -758,3 +746,65 @@ h1, h2, h3 { letter-spacing: -0.025em; }
 
 .footer { border-top: 0; }
 @media (prefers-reduced-motion: reduce) { .panel[open] { animation: none; } }
+
+/* ============================================================
+   Sleek and classy: black, white and soft greys only.
+   ============================================================ */
+:root {
+  --accent: #1c1c1e; --accent-ink: #3a3a3c; --accent-soft: rgba(118, 118, 128, 0.12);
+  --grad: linear-gradient(180deg, #3a3a3c, #1c1c1e);
+  --net-a: 72, 72, 74; --net-b: 142, 142, 147;
+  --bubble-out: #1c1c1e;
+  --project: #1c1c1e; --lang: #636366; --ml: #aeaeb2; --eng: #d1d1d6; --text: #1c1c1e;
+}
+body { background: #f5f5f7 radial-gradient(90% 60% at 50% 0%, #ffffff 0%, transparent 70%) fixed; }
+.chat { background: #f5f5f7; }
+.aurora span { background: #ffffff !important; opacity: 0.7; }
+.aurora span:nth-child(2) { background: #e5e5ea !important; opacity: 0.5; }
+.glow { background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.35) 40%, transparent 70%); }
+#hero-net { opacity: 0.55; }
+.bg-word { color: rgba(0, 0, 0, 0.035); }
+
+/* the avatar: her own emoji, in a quiet silver ring */
+.memoji { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stage .blob, .spark { display: none; }
+.stage .avatar, .avatar.small, .me-photo { background: #c8c8cb; }
+.stage .avatar { box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.45), 0 0 0 6px rgba(255, 255, 255, 0.7); }
+.stage .ring {
+  width: 60%;
+  background: conic-gradient(from 0deg, rgba(0, 0, 0, 0) 0deg, rgba(0, 0, 0, 0.5) 60deg, rgba(0, 0, 0, 0) 140deg, rgba(0, 0, 0, 0) 360deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 1.5px), #000 calc(100% - 1px));
+  filter: none; animation-duration: 9s;
+}
+
+/* app icons: white glass tiles with dark glyphs */
+.quick:not(.row) button svg {
+  background: rgba(255, 255, 255, 0.85); color: var(--ink); stroke-width: 1.8;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 10px 24px -12px rgba(0, 0, 0, 0.3);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.quick:not(.row) button:hover svg { color: var(--ink); background: #fff; }
+.quick button:nth-child(n) { --tile: none; --tile-glow: transparent; }
+
+.brand-mark, .logo { background: #1c1c1e; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6); }
+.ask button { background: #1c1c1e; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.7); }
+.ask button:hover { filter: none; background: #000; }
+.ask:focus-within { box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.06), var(--shadow); }
+.msg-q { box-shadow: 0 6px 16px -10px rgba(0, 0, 0, 0.6); }
+.msg-q::after { background: #1c1c1e; }
+.follow button { border-color: var(--line); color: var(--ink-2); }
+.thinking span { background: #8e8e93; }
+.icon-tile { background: #1c1c1e; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.6); }
+.btn.primary, .links .primary { background: #1c1c1e; border-color: #1c1c1e; box-shadow: 0 10px 20px -12px rgba(0, 0, 0, 0.7); }
+.btn.primary:hover { background: #000; }
+.palette li[aria-selected="true"] { background: #1c1c1e; }
+.timeline .org, .exp-list .org, .link-btn { color: var(--muted); }
+.exp-list li::before { border-color: #1c1c1e; }
+
+/* project art in graphite and white */
+.art { background: radial-gradient(120% 90% at 100% 0%, rgba(255, 255, 255, 0.14), transparent 62%), #1c1c1e; }
+.art-svg { filter: grayscale(1) contrast(1.05); }
+.card:hover { border-color: var(--glass-edge); box-shadow: 0 1px 2px rgba(0,0,0,0.05), 0 24px 48px -22px rgba(0, 0, 0, 0.35); }
+.pcard::before { filter: grayscale(1); }
