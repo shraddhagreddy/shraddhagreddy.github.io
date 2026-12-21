@@ -1,4 +1,6 @@
 import { profile, skills, projects, experience, fun } from "./data.js";
+import { ART } from "./art.js";
+import { startMotion } from "./motion.js";
 
 const $ = (sel) => document.querySelector(sel);
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -100,7 +102,11 @@ const TINTS = ["rgba(224,69,123,0.6)", "rgba(168,85,247,0.55)", "rgba(244,114,16
 
 projects.forEach((p) => {
   const badge = badgeFor(p);
+  const art = el("div", { class: `art art-${p.id}`, style: `--tint:${TINTS[projects.indexOf(p) % TINTS.length]}` });
+  art.innerHTML = ART[p.id] || "";
   const card = el("button", { class: "card reveal", type: "button", "aria-label": `Open ${p.title}`, onclick: () => openProject(p.id) },
+    art,
+    el("span", { class: "glare", "aria-hidden": "true" }),
     el("div", { class: "card-head" },
       el("span", { class: "icon-tile" }, icon(p.id)),
       badge ? el("span", { class: badge === "Live demo" ? "badge live" : "badge" }, badge) : null
@@ -690,3 +696,6 @@ window.addEventListener("keydown", (e) => {
 
 // Exposed for the smoke test only.
 window.__site = { ask, setFilter, openProject, closeChat };
+
+/* Motion and graphics layer (assets/motion.js) */
+try { startMotion(); } catch (err) { console.warn("Motion layer unavailable", err); }

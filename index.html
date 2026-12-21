@@ -23,6 +23,8 @@
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
   <a class="skip" href="#projects">Skip to projects</a>
 
   <header class="topbar">
@@ -44,16 +46,17 @@
   <main id="top">
     <!-- Landing: big title, avatar, ask box and five quick questions -->
     <section class="hero" id="hero">
-      <div class="glow" aria-hidden="true"></div>
+      <canvas id="hero-fx" aria-hidden="true"></canvas>
       <div class="bg-word" aria-hidden="true">shraddha</div>
 
       <div class="hero-inner">
         <span class="logo" aria-hidden="true">SR</span>
         <p class="hello">Hey, I'm <span id="hero-name"></span> <span class="wave" aria-hidden="true">👋</span></p>
         <h1 id="hero-title"></h1>
+        <p class="rotator">I build <span class="rot" id="rotor"></span></p>
 
         <div class="stage" aria-hidden="true">
-          <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+          <div class="orbit" id="orbit"></div>
           <div class="avatar" id="hero-avatar"></div>
         </div>
 
@@ -71,6 +74,11 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
     </section>
+
+    <div class="ribbons">
+      <div class="ribbon r1"><div class="ribbon-track" id="ribbon-1"></div></div>
+      <div class="ribbon r2"><div class="ribbon-track" id="ribbon-2"></div></div>
+    </div>
 
     <section id="projects" class="section">
       <div class="section-head">
@@ -118,14 +126,15 @@
     </section>
 
     <section id="contact" class="section contact">
+      <div class="contact-fx" aria-hidden="true"><span></span><span></span><span></span></div>
       <p class="eyebrow">Contact</p>
       <h2>Let's work together</h2>
       <p>I'm looking for graduate and early-career roles in AI/ML, data, software, product and operations in Sydney. If you think I'd fit your team, I'd love to hear from you.</p>
       <p class="email" id="email-text"></p>
       <div class="cta">
-        <button class="btn primary" id="copy-email" type="button">Copy email</button>
-        <a class="btn" id="contact-linkedin" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" id="contact-github" target="_blank" rel="noopener">GitHub</a>
+        <button class="btn primary magnetic" id="copy-email" type="button">Copy email</button>
+        <a class="btn magnetic" id="contact-linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn magnetic" id="contact-github" target="_blank" rel="noopener">GitHub</a>
       </div>
     </section>
   </main>
