@@ -54,7 +54,7 @@ function heroField(canvas) {
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (d < LINK) {
         const k = 1 - d / LINK;
-        const alpha = k * (0.08 + Math.max(a.glow, b.glow) * 0.5);
+        const alpha = k * (0.13 + Math.max(a.glow, b.glow) * 0.5);
         ctx.strokeStyle = `rgba(${gold},${alpha})`;
         ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         edges.push([a, b]);
@@ -70,7 +70,7 @@ function heroField(canvas) {
     }
     // points
     for (const p of pts) {
-      ctx.fillStyle = `rgba(${gold},${0.35 + p.glow * 0.65})`;
+      ctx.fillStyle = `rgba(${gold},${0.5 + p.glow * 0.5})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r + p.glow * 1.6, 0, Math.PI * 2); ctx.fill();
     }
     // signals running along the links
@@ -139,13 +139,20 @@ function splitLetters(node) {
   const text = node.textContent;
   node.setAttribute("aria-label", text);
   node.textContent = "";
-  [...text].forEach((ch, i) => {
-    const s = document.createElement("span");
-    s.className = "ch";
-    s.setAttribute("aria-hidden", "true");
-    s.style.setProperty("--i", i);
-    s.textContent = ch === " " ? "\u00a0" : ch;
-    node.append(s);
+  let i = 0;
+  text.split(" ").forEach((word, k, all) => {
+    const wrap = document.createElement("span"); // keeps each word on one line
+    wrap.className = "word";
+    wrap.setAttribute("aria-hidden", "true");
+    for (const ch of word) {
+      const s = document.createElement("span");
+      s.className = "ch";
+      s.style.setProperty("--i", i++);
+      s.textContent = ch;
+      wrap.append(s);
+    }
+    node.append(wrap);
+    if (k < all.length - 1) { node.append(" "); i++; }
   });
 }
 
