@@ -10,7 +10,7 @@
 //    that use it, and say so honestly when it isn't on my resume.
 // 4. Reply with a few sentences, an optional card (projects, contact, ...) and
 //    follow-up questions that fit what was just asked.
-import { profile, projects, resume, skills as skillNodes } from "./data.js?v=4";
+import { profile, projects, resume, skills as skillNodes } from "./data.js?v=5";
 
 const list = (xs) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
 const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
