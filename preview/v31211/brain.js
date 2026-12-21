@@ -112,7 +112,16 @@ function findSkill(q, words) {
     for (const name of [key, ...(s.alias || [])]) if (text.includes(` ${name} `)) return { key, ...s };
   }
   const asksKnow = /\b(know|use|used|familiar|experience|worked|work with|comfortable|proficient)\b/.test(q);
-  if (asksKnow) for (const n of NOT_YET) if (text.includes(` ${n} `)) return { key: n, label: n.length <= 3 ? n.toUpperCase() : n[0].toUpperCase() + n.slice(1), missing: true };
+  const asMissing = (n) => ({ key: n, label: n.length <= 3 ? n.toUpperCase() : n[0].toUpperCase() + n.slice(1), missing: true });
+  if (asksKnow) {
+    for (const n of NOT_YET) if (text.includes(` ${n} `)) return asMissing(n);
+    // a typo of a tool that isn't on the resume, like "kubernets"
+    for (const w of words) if (w.length >= 5) for (const n of NOT_YET) if (n.length >= 5 && lev1(w, n)) return asMissing(n);
+    // "do you know X?" where X is one word we have never heard of
+    const m = q.match(/\b(?:know|use|used|using|code in|work with|worked with|familiar with|experience (?:with|in))\s+([a-z][a-z0-9+#.\-]{1,20})\s*\??\s*$/);
+    const STOP = new Set(["it", "this", "that", "them", "me", "you", "anything", "something", "any", "ai", "ml", "data", "about", "what", "how", "why", "where", "who", "when", "the", "a", "an"]);
+    if (m && !STOP.has(m[1]) && !VOCAB.has(m[1]) && !VOCAB.has(fix(m[1]))) return asMissing(m[1]);
+  }
   return null;
 }
 
