@@ -1,4 +1,8 @@
-import { profile, skills, projects, experience, fun } from "./data.js";
+import { profile, skills, projects, experience, fun, resume } from "./data.js";
+import { reply, EXAMPLES } from "./brain.js";
+import { AVATAR_SVG } from "./avatar.js";
+import { startMotion } from "./motion.js";
+import { ART } from "./art.js";
 
 const $ = (sel) => document.querySelector(sel);
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -51,12 +55,13 @@ const icon = (name) => {
    ============================================================ */
 const initials = profile.name.split(" ").filter(Boolean).map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("");
 // Show a photo if profile.avatar is set in data.js, otherwise soft initials.
-const avatarFace = () => profile.avatar
-  ? el("img", { src: profile.avatar, alt: "" })
-  : el("span", {}, initials);
+const avatarFace = () => {
+  if (profile.avatar) return el("img", { src: profile.avatar, alt: "" });
+  const face = el("span", { class: "face" });
+  face.innerHTML = AVATAR_SVG;
+  return face;
+};
 
-$("#hero-name").textContent = profile.short;
-$("#hero-title").textContent = profile.title;
 $("#hero-avatar").append(avatarFace());
 $("#chat-avatar").append(avatarFace());
 $("#gh-pill").href = profile.github;
@@ -96,11 +101,15 @@ const badgeFor = (p) => (p.links.demo ? "Live demo" : p.team ? "Team project" : 
 const plainSummary = (p) => { const t = p.summary.replace(/^Team project: /, ""); return t[0].toUpperCase() + t.slice(1); };
 const kickerFor = (p) => `${p.team ? "Team project" : "Personal project"} · ${p.tracks[0]}`;
 // Each dark card gets its own soft colour in the corner.
-const TINTS = ["rgba(224,69,123,0.6)", "rgba(168,85,247,0.55)", "rgba(244,114,166,0.5)", "rgba(56,189,248,0.4)", "rgba(251,146,60,0.45)", "rgba(52,211,153,0.4)"];
+const TINTS = ["rgba(236,72,153,0.6)", "rgba(139,92,246,0.6)", "rgba(244,114,182,0.55)", "rgba(56,189,248,0.45)", "rgba(251,146,60,0.5)", "rgba(52,211,153,0.45)"];
 
 projects.forEach((p) => {
   const badge = badgeFor(p);
+  const art = el("div", { class: `art art-${p.id}`, style: `--tint:${TINTS[projects.indexOf(p) % TINTS.length]}` });
+  art.innerHTML = ART[p.id] || "";
   const card = el("button", { class: "card reveal", type: "button", "aria-label": `Open ${p.title}`, onclick: () => openProject(p.id) },
+    art,
+    el("span", { class: "glare", "aria-hidden": "true" }),
     el("div", { class: "card-head" },
       el("span", { class: "icon-tile" }, icon(p.id)),
       badge ? el("span", { class: badge === "Live demo" ? "badge live" : "badge" }, badge) : null
@@ -320,27 +329,63 @@ function projectAnswer(id) {
   return [el("p", {}, p.details[0]), carousel([p])];
 }
 
-function ask(question, shownAs = question) {
-  const words = question.toLowerCase().match(/[a-z0-9]+/g) || [];
-  let best = null, bestScore = 0;
-  topics.forEach((t, i) => {
-    const hits = words.filter((w) => t.keys.includes(w)).length;
-    const score = hits && hits + (i >= 6 ? 0.5 : 0); // project-specific topics win ties
-    if (score > bestScore) { best = t; bestScore = score; }
-  });
-  const body = best
-    ? best.answer()
-    : [el("p", {}, "I don't have an answer for that one yet. Try asking about my projects, skills, experience or how to reach me."),
-       el("div", { class: "links" }, el("button", { type: "button", onclick: () => ask("what have you built", "Projects") }, "Projects"), el("button", { type: "button", onclick: () => ask("contact", "Contact") }, "Contact"))];
+// Rich cards that go under an answer, reusing the topic builders above.
+function cardFor(key) {
+  if (!key) return null;
+  const visuals = (id) => (topics.find((t) => t.id === id)?.answer() || []).filter((n) => n.tagName !== "P");
+  if (key === "projects") return carousel(projects);
+  if (key.startsWith("projects:")) return carousel(key.slice(9).split(",").map((id) => projectById[id]).filter(Boolean));
+  if (key.startsWith("project:")) return carousel([projectById[key.slice(8)]]);
+  if (key === "skills") {
+    return el("div", { class: "skill-groups" }, Object.entries(resume.skills).map(([group, items]) =>
+      el("div", { class: "skill-group" }, el("h4", {}, icon("skills"), group),
+        el("div", { class: "pills" }, items.map((t) => el("button", { class: "pill", type: "button", onclick: () => ask(`Do you know ${t}?`) }, t))))));
+  }
+  const v = visuals(key);
+  return v.length ? el("div", { class: "card-wrap" }, v) : null;
+}
+
+const INTENT_TO_QUICK = { me: "me", greet: "me", education: "me", projects: "projects", ml: "projects", skills: "skills", skill: "skills", fun: "fun", contact: "contact", roles: "contact" };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+let typingRun = 0;
+
+async function typeInto(node, text, run) {
+  if (reduceMotion) { node.textContent = text; return; }
+  const words = text.split(" ");
+  for (let i = 0; i < words.length; i++) {
+    if (run !== typingRun) { node.textContent = text; return; } // a newer question arrived: finish at once
+    node.textContent = words.slice(0, i + 1).join(" ");
+    await wait(i % 6 === 5 ? 45 : 22);
+  }
+}
+
+async function ask(question, shownAs = question) {
+  const run = ++typingRun;
+  const r = reply(question);
   openChat();
   const q = el("div", { class: "msg-q" }, shownAs);
-  answerBox.append(q, el("div", { class: "msg-a" }, body));
-  // Keep the conversation short enough to stay quick.
-  while (answerBox.children.length > 12) answerBox.firstElementChild.remove();
-  quickButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === best?.id)));
+  const a = el("div", { class: "msg-a", "aria-busy": "true" }, el("div", { class: "thinking", "aria-label": "Thinking" }, el("span"), el("span"), el("span")));
+  answerBox.append(q, a);
+  while (answerBox.children.length > 14) answerBox.firstElementChild.remove();
+  quickButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.topic === INTENT_TO_QUICK[r.intent.id])));
   chatScroll.scrollTo?.({ top: q.offsetTop - 12, behavior: reduceMotion ? "auto" : "smooth" });
   if (window.matchMedia?.("(hover: hover)").matches) $("#chat-input").focus({ preventScroll: true });
-  return best;
+
+  if (!reduceMotion) await wait(380 + Math.random() * 320);
+  a.replaceChildren();
+  for (const text of r.text) {
+    const p = el("p");
+    a.append(p);
+    await typeInto(p, text, run);
+  }
+  const card = cardFor(r.card);
+  if (card) a.append(el("div", { class: "pop-in" }, card));
+  if (r.follow?.length) {
+    a.append(el("div", { class: "follow pop-in", "aria-label": "Suggested questions" },
+      r.follow.map((f) => el("button", { type: "button", onclick: () => ask(f) }, f))));
+  }
+  a.removeAttribute("aria-busy");
+  return r.intent;
 }
 
 const QUICK = [
@@ -376,6 +421,23 @@ $("#toggle-quick").addEventListener("click", (e) => {
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && !chat.hidden && !panel.open && !$("#palette").open) closeChat();
 });
+
+/* The ask box cycles through example questions while it is empty */
+(function examplePlaceholder() {
+  const input = $("#ask-input");
+  if (!input || reduceMotion) return;
+  let k = 0, i = 0, del = false;
+  const tick = () => {
+    if (document.activeElement === input || input.value) { input.placeholder = "Ask me anything…"; return setTimeout(tick, 800); }
+    const text = EXAMPLES[k % EXAMPLES.length];
+    i += del ? -1 : 1;
+    input.placeholder = `Try: ${text.slice(0, Math.max(i, 0))}`;
+    if (!del && i >= text.length) { del = true; return setTimeout(tick, 1800); }
+    if (del && i <= 0) { del = false; k++; }
+    setTimeout(tick, del ? 18 : 45);
+  };
+  setTimeout(tick, 1600);
+})();
 
 /* Soft glow that follows the cursor on the landing screen */
 const hero = $("#hero");
@@ -690,3 +752,6 @@ window.addEventListener("keydown", (e) => {
 
 // Exposed for the smoke test only.
 window.__site = { ask, setFilter, openProject, closeChat };
+
+/* Motion layer: the neural network behind the hero and card tilt (assets/motion.js) */
+try { startMotion(); } catch (err) { console.warn("Motion layer unavailable", err); }
