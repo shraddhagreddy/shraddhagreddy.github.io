@@ -122,7 +122,7 @@ function counters() {
       const el = en.target, end = parseFloat(el.dataset.count);
       const start = end > 1000 ? end - 25 : 0, t0 = performance.now();
       const step = (t) => {
-        const k = Math.min((t - t0) / 1400, 1), e = 1 - (1 - k) ** 3;
+        const k = Math.min(Math.max((t - t0) / 1400, 0), 1), e = 1 - (1 - k) ** 3;
         show(el, start + (end - start) * e);
         if (k < 1) requestAnimationFrame(step);
       };
