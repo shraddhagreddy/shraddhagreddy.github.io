@@ -1,7 +1,7 @@
-import { profile, skills, projects, experience, fun, resume } from "./data.js?v=5";
-import { reply, EXAMPLES } from "./brain.js?v=5";
-import { startMotion } from "./motion.js?v=5";
-import { ART } from "./art.js?v=5";
+import { profile, skills, projects, experience, fun, resume } from "./data.js?v=6";
+import { reply, EXAMPLES } from "./brain.js?v=6";
+import { startMotion } from "./motion.js?v=6";
+import { ART } from "./art.js?v=6";
 
 const $ = (sel) => document.querySelector(sel);
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -54,7 +54,7 @@ const icon = (name) => {
    ============================================================ */
 const initials = profile.name.split(" ").filter(Boolean).map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("");
 // My own emoji avatar (assets/memoji.png), loaded next to this script.
-const MEMOJI = new URL("./memoji.png", import.meta.url).href;
+const MEMOJI = new URL("./memoji.png?v=6", import.meta.url).href;
 const avatarFace = () => el("img", { class: "memoji", src: profile.avatar || MEMOJI, alt: "" });
 
 $("#hero-name").textContent = profile.short;
