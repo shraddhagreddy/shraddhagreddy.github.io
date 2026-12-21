@@ -1,7 +1,7 @@
-import { profile, skills, projects, experience, fun, resume } from "./data.js";
-import { reply, EXAMPLES } from "./brain.js";
-import { startMotion } from "./motion.js";
-import { ART } from "./art.js";
+import { profile, skills, projects, experience, fun, resume } from "./data.js?v=3";
+import { reply, EXAMPLES } from "./brain.js?v=3";
+import { startMotion } from "./motion.js?v=3";
+import { ART } from "./art.js?v=3";
 
 const $ = (sel) => document.querySelector(sel);
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
