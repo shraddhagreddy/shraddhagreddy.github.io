@@ -660,6 +660,7 @@ body.chatting .cursor { opacity: 0; }
 @media (max-width: 720px) {
   .stage { aspect-ratio: 1.35; }
   .orb-chip { font-size: 0.7rem; padding: 4px 9px; }
+  .orbit { inset: 14% 12%; }
   .ribbon.r2 { margin-top: -20px; }
   .contact { border-radius: 24px; }
 }
