@@ -57,9 +57,8 @@ const avatarFace = () => profile.avatar
   ? el("img", { src: profile.avatar, alt: "" })
   : el("span", {}, initials);
 
-$("#hero-name").textContent = profile.short;
-$("#hero-title").textContent = profile.title;
-$("#hero-avatar").append(avatarFace());
+$("#hero-title").textContent = profile.name;
+$("#hero-lede").textContent = profile.intro;
 $("#chat-avatar").append(avatarFace());
 $("#gh-pill").href = profile.github;
 $("#year").textContent = new Date().getFullYear();
@@ -98,7 +97,7 @@ const badgeFor = (p) => (p.links.demo ? "Live demo" : p.team ? "Team project" : 
 const plainSummary = (p) => { const t = p.summary.replace(/^Team project: /, ""); return t[0].toUpperCase() + t.slice(1); };
 const kickerFor = (p) => `${p.team ? "Team project" : "Personal project"} · ${p.tracks[0]}`;
 // Each dark card gets its own soft colour in the corner.
-const TINTS = ["rgba(224,69,123,0.6)", "rgba(168,85,247,0.55)", "rgba(244,114,166,0.5)", "rgba(56,189,248,0.4)", "rgba(251,146,60,0.45)", "rgba(52,211,153,0.4)"];
+const TINTS = ["rgba(233,185,73,0.45)", "rgba(245,230,196,0.3)", "rgba(184,137,42,0.5)", "rgba(233,185,73,0.35)", "rgba(245,230,196,0.25)", "rgba(184,137,42,0.4)"];
 
 projects.forEach((p) => {
   const badge = badgeFor(p);
