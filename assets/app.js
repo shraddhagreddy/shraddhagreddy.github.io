@@ -162,10 +162,24 @@ function openProject(id) {
         el("p", { class: "label" }, "Technologies"),
         el("div", { class: "tags" }, p.skills.map((s) => el("span", { class: "tag" }, skillById[s].label)))
       ),
+      p.problem ? el("div", { class: "block" },
+        el("p", { class: "label" }, "The problem"),
+        el("p", { class: "problem" }, p.problem)
+      ) : null,
+      p.results?.length ? el("div", { class: "stats", role: "list", "aria-label": "Results" },
+        p.results.map((r) => el("div", { class: "stat", role: "listitem" },
+          el("strong", {}, r.value),
+          el("span", {}, r.label)
+        ))
+      ) : null,
       el("div", { class: "block" },
         el("p", { class: "label" }, p.team ? "What we built, and my part" : "What I built"),
         el("ul", {}, p.details.map((d) => el("li", {}, d)))
       ),
+      p.next?.length ? el("div", { class: "block" },
+        el("p", { class: "label" }, "What I'd do next"),
+        el("ul", { class: "next" }, p.next.map((d) => el("li", {}, d)))
+      ) : null,
       el("p", { class: "label", style: "margin:20px 4px 8px" }, "Links"),
       el("div", { class: "info-card" },
         p.links.demo ? linkRow("Try the live demo", p.links.demo) : null,
