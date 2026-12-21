@@ -16,11 +16,11 @@
   <meta property="og:image:alt" content="Shraddha Girish Reddy, AI Engineer. I build machine learning systems people can actually use." />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://shraddhagreddy.github.io/" />
-  <meta name="theme-color" content="#fafafa" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230a0a0a'/><text x='32' y='42' font-size='28' text-anchor='middle' fill='%23ffffff' font-family='Arial' font-weight='700'>SR</text></svg>" />
+  <meta name="theme-color" content="#0c0b09" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%230c0b09'/><text x='32' y='42' font-size='28' text-anchor='middle' fill='%23e9b949' font-family='Arial' font-weight='700'>SR</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/styles.css" />
 </head>
 <body>
@@ -48,22 +48,17 @@
     <!-- Landing: big title, avatar, ask box and five quick questions -->
     <section class="hero" id="hero">
       <canvas id="hero-fx" aria-hidden="true"></canvas>
-      <div class="bg-word" aria-hidden="true">shraddha</div>
-
       <div class="hero-inner">
-        <span class="logo" aria-hidden="true">SR</span>
-        <p class="hello">Hey, I'm <span id="hero-name"></span> <span class="wave" aria-hidden="true">👋</span></p>
-        <h1 id="hero-title"></h1>
-        <p class="rotator">I build <span class="rot" id="rotor"></span></p>
-
-        <div class="stage" aria-hidden="true">
-          <div class="orbit" id="orbit"></div>
-          <div class="avatar" id="hero-avatar"></div>
-        </div>
+        <p class="avail"><span class="dot" aria-hidden="true"></span>Open to graduate roles in Sydney</p>
+        <h1>
+          <span class="name" id="hero-title"></span>
+          <span class="sub">I build <em class="rot" id="rotor"></em></span>
+        </h1>
+        <p class="lede" id="hero-lede"></p>
 
         <form class="ask" data-ask autocomplete="off">
           <label class="sr-only" for="ask-input">Ask me anything</label>
-          <input id="ask-input" type="text" placeholder="Ask me anything…" />
+          <input id="ask-input" type="text" placeholder="Ask me anything about my work…" />
           <button type="submit" aria-label="Ask">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
@@ -71,14 +66,20 @@
         <div class="quick" id="ask-chips" aria-label="Quick questions"></div>
       </div>
 
-      <a class="scroll-cue" href="#projects">Or scroll for the full portfolio
+      <a class="scroll-cue" href="#highlights">Scroll
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </a>
     </section>
 
-    <div class="ribbons">
-      <div class="ribbon r1"><div class="ribbon-track" id="ribbon-1"></div></div>
-      <div class="ribbon r2"><div class="ribbon-track" id="ribbon-2"></div></div>
+    <section class="highlights" id="highlights" aria-label="Highlights">
+      <div class="stat-item"><strong data-count="6">6</strong><span>projects on GitHub, from research to apps</span></div>
+      <div class="stat-item"><strong data-count="88.1" data-suffix="%" data-decimals="1">88.1%</strong><span>entity F1 with my BioBERT model</span></div>
+      <div class="stat-item"><strong data-count="11" data-prefix="~" data-suffix="%">~11%</strong><span>lower rating error in my movie recommender</span></div>
+      <div class="stat-item"><strong data-count="2025">2025</strong><span>network automation internship at Nokia</span></div>
+    </section>
+
+    <div class="ribbons" aria-label="Skills">
+      <div class="ribbon"><div class="ribbon-track" id="ribbon-1"></div></div>
     </div>
 
     <section id="projects" class="section">
@@ -129,7 +130,7 @@
     <section id="contact" class="section contact">
       <div class="contact-fx" aria-hidden="true"><span></span><span></span><span></span></div>
       <p class="eyebrow">Contact</p>
-      <h2>Let's work together</h2>
+      <h2>Let's build something <em>together</em></h2>
       <p>I'm looking for graduate and early-career roles in AI/ML, data, software, product and operations in Sydney. If you think I'd fit your team, I'd love to hear from you.</p>
       <p class="email" id="email-text"></p>
       <div class="cta">
