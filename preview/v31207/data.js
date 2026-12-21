@@ -209,3 +209,40 @@ export const fun = [
   { emoji: "🎧", title: "Music", text: "A playlist for every kind of coding session." },
   { emoji: "🏃‍♀️", title: "Running", text: "Running to stay fit." },
 ];
+
+// From my resume. The chat on the landing screen answers from this and the
+// projects above, so keeping it current keeps the chat honest.
+export const resume = {
+  education: [
+    { what: "Master of Information Technology (Artificial Intelligence)", where: "UNSW Sydney", when: "February 2026 to now" },
+    { what: "B.E. in Computer Science and Engineering", where: "BMS Institute of Technology and Management, Bengaluru", when: "January 2021 to December 2025", note: "CGPA of 9.42 out of 10" },
+  ],
+  nokia: {
+    role: "Student intern", when: "February to August 2025", where: "Nokia, Sydney",
+    did: [
+      "Analysed telecom network datasets and reported traffic validation findings to support testing and performance analysis.",
+      "Investigated automation script failures and SSH connectivity issues with cross-functional teams to make testing more reliable.",
+      "Took ownership of fixing automation workflow issues during firewall validation testing across IPv4 and IPv6.",
+    ],
+  },
+  moreProjects: [
+    { id: "sentiment", title: "Sentiment analysis on product reviews", when: "January to April 2025",
+      text: "An LSTM classifier with word embeddings on Amazon reviews that reached 95% accuracy on positive versus negative, after tuning the features." },
+    { id: "herguard", title: "HerGuard alert system", when: "November 2024 to February 2025",
+      text: "A women's safety device that combines fingerprint authentication, GPS tracking and GSM emergency alerts. I led a team of four, and we added anomaly detection on live sensor data to cut false alarms." },
+  ],
+  awards: [
+    "First place in my university's Project Based Learning competition for the HerGuard alert system.",
+    "Second place in the same competition for SkillSeek.",
+  ],
+  skills: {
+    "Data analysis": ["Python", "Pandas", "NumPy", "Matplotlib", "scikit-learn"],
+    "Data and databases": ["SQL", "MongoDB"],
+    "AI and machine learning": ["Recommender systems", "NLP", "PyTorch", "TensorFlow", "Transformers", "LoRA / PEFT", "Computer vision", "LSTMs"],
+    "Building and shipping": ["Flask", "Streamlit", "Docker", "Android", "Java", "Firebase", "JavaScript", "HTML", "CSS", "Robot Framework"],
+  },
+  community: [
+    "Member of Wellness Warriors at Arc UNSW (since February 2026), helping run student wellbeing and outreach events.",
+    "Volunteer with the Grace Foundation Charitable Trust (October to November 2023), running outreach for autism awareness.",
+  ],
+};
