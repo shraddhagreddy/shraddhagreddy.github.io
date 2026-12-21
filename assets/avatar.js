@@ -33,45 +33,49 @@ export const AVATAR_SVG = `
     </linearGradient>
   </defs>
   <g class="girl-body">
-    <path d="M30 206c6-36 32-56 70-56s64 20 70 56z" fill="${C.top}"/>
-    <path d="M80 152c6 10 13 15 20 15s14-5 20-15" fill="none" stroke="${C.topShade}" stroke-width="3" stroke-linecap="round"/>
-    <path d="M88 122h24v30c-4 6-8 8-12 8s-8-2-12-8z" fill="${C.skinShade}"/>
+    <path d="M30 208c6-36 32-56 70-56s64 20 70 56z" fill="${C.top}"/>
+    <path d="M82 154c5 9 11 13 18 13s13-4 18-13" fill="none" stroke="${C.topShade}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M89 128h22v26c-4 6-7 8-11 8s-7-2-11-8z" fill="${C.skinShade}"/>
   </g>
   <g class="girl-head">
-    <!-- long wavy hair behind the face -->
-    <path d="M100 22c-38 0-62 28-62 68 0 22-6 34-12 46 8 4 6 14 2 22 10 6 22 6 30 0 4 8 14 10 22 4V110h40v52c8 6 18 4 22-4 8 6 20 6 30 0-4-8-6-18 2-22-6-12-12-24-12-46 0-40-24-68-62-68z" fill="url(#gHair)"/>
-    <path d="M44 118c-2 14-8 24-12 32M156 118c2 14 8 24 12 32M58 132c0 10-2 18-4 26M142 132c0 10 2 18 4 26" fill="none" stroke="${C.hairShine}" stroke-width="2.4" stroke-linecap="round" opacity="0.7"/>
+    <!-- long wavy hair behind the face, curling at the ends -->
+    <path d="M100 16C56 16 32 48 32 92c0 26-4 42-8 58-4 14 4 24 15 21 4 10 18 13 25 4 7 7 18 4 19-6V122h34v47c1 10 12 13 19 6 7 9 21 6 25-4 11 3 19-7 15-21-4-16-8-32-8-58 0-44-24-76-68-76z" fill="url(#gHair)"/>
+    <path d="M42 112c-2 18-8 32-12 42M158 112c2 18 8 32 12 42M56 128c0 16-4 30-8 40M144 128c0 16 4 30 8 40" fill="none" stroke="${C.hairShine}" stroke-width="2.4" stroke-linecap="round" opacity="0.6"/>
     <!-- ears and small dark studs -->
-    <ellipse cx="63" cy="100" rx="6.5" ry="9.5" fill="${C.skinMid}"/>
-    <ellipse cx="137" cy="100" rx="6.5" ry="9.5" fill="${C.skinMid}"/>
-    <circle cx="62" cy="109" r="2.2" fill="${C.stud}"/>
-    <circle cx="138" cy="109" r="2.2" fill="${C.stud}"/>
-    <!-- face -->
-    <path d="M100 52c22 0 38 16 38 42 0 26-16 46-38 46s-38-20-38-46c0-26 16-42 38-42z" fill="url(#gFace)"/>
-    <!-- side-parted fringe sweeping across the forehead -->
-    <path d="M84 30c-28 4-46 28-44 62 4-14 12-26 22-32 2 10 0 18-4 26 14-10 30-24 38-42 10 14 30 24 50 26-6-26-30-46-62-40z" fill="url(#gHair)"/>
-    <path d="M82 36c-16 8-26 22-30 40M90 40c18 12 32 18 46 20" fill="none" stroke="${C.hairShine}" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>
-    <!-- brows -->
-    <path d="M74 82q10-8 21-3" fill="none" stroke="${C.brow}" stroke-width="3.6" stroke-linecap="round"/>
-    <path d="M106 79q11-5 20 3" fill="none" stroke="${C.brow}" stroke-width="3.6" stroke-linecap="round"/>
-    <!-- eyes -->
+    <ellipse cx="60" cy="106" rx="7" ry="10" fill="${C.skinMid}"/>
+    <ellipse cx="140" cy="106" rx="7" ry="10" fill="${C.skinMid}"/>
+    <circle cx="59.5" cy="115" r="2.3" fill="${C.stud}"/>
+    <circle cx="140.5" cy="115" r="2.3" fill="${C.stud}"/>
+    <!-- a round, soft face -->
+    <path d="M100 54c26 0 41 19 41 46 0 29-18 48-41 48s-41-19-41-48c0-27 15-46 41-46z" fill="url(#gFace)"/>
+    <!-- side part with a big sweep of hair across the forehead -->
+    <path d="M80 26c30-10 72 2 82 46 3 14-1 28-9 36-2-16-9-28-20-34-16-9-34-12-50-14-2-12-3-23-3-34z" fill="url(#gHair)"/>
+    <path d="M80 26c-26 6-42 30-40 64 1 14 6 24 12 30 1-22 8-44 22-58 5-11 6-24 6-36z" fill="url(#gHair)"/>
+    <path d="M88 32c26-4 52 8 64 36M64 44c-10 12-15 28-15 46" fill="none" stroke="${C.hairShine}" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+    <path d="M96 42c20 2 38 12 46 30" fill="none" stroke="${C.hairShine}" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    <!-- soft arched brows -->
+    <path d="M73 87q10-7 20-3" fill="none" stroke="${C.brow}" stroke-width="3" stroke-linecap="round"/>
+    <path d="M107 84q10-4 20 3" fill="none" stroke="${C.brow}" stroke-width="3" stroke-linecap="round"/>
+    <!-- big brown eyes -->
     <g class="girl-eyes">
-      <ellipse cx="85" cy="95" rx="7.2" ry="6.6" fill="#fff"/>
-      <ellipse cx="115" cy="95" rx="7.2" ry="6.6" fill="#fff"/>
-      <circle cx="86" cy="95.5" r="4.8" fill="${C.iris}"/>
-      <circle cx="114" cy="95.5" r="4.8" fill="${C.iris}"/>
-      <circle cx="86" cy="95.5" r="2.4" fill="#1b0f0d"/>
-      <circle cx="114" cy="95.5" r="2.4" fill="#1b0f0d"/>
-      <circle cx="87.8" cy="93.4" r="1.4" fill="#fff"/>
-      <circle cx="115.8" cy="93.4" r="1.4" fill="#fff"/>
-      <path d="M77 93q8-7 16-1l2-1M123 93q-8-7-16-1l-2-1" fill="none" stroke="${C.hairDark}" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="84" cy="101" rx="8.6" ry="9" fill="#fff"/>
+      <ellipse cx="116" cy="101" rx="8.6" ry="9" fill="#fff"/>
+      <circle cx="85" cy="102" r="6.2" fill="${C.iris}"/>
+      <circle cx="115" cy="102" r="6.2" fill="${C.iris}"/>
+      <circle cx="85" cy="102" r="3.1" fill="#1b0f0d"/>
+      <circle cx="115" cy="102" r="3.1" fill="#1b0f0d"/>
+      <circle cx="87.6" cy="99.2" r="2" fill="#fff"/>
+      <circle cx="117.6" cy="99.2" r="2" fill="#fff"/>
+      <circle cx="83" cy="104.6" r="0.9" fill="#fff" opacity="0.8"/>
+      <circle cx="113" cy="104.6" r="0.9" fill="#fff" opacity="0.8"/>
+      <path d="M75 98q9-9 18-2M74.5 98.5l-3-2.5M125 98q-9-9-18-2M125.5 98.5l3-2.5" fill="none" stroke="${C.hairDark}" stroke-width="2" stroke-linecap="round"/>
     </g>
-    <!-- cheeks, nose and a pout to one side -->
-    <ellipse cx="76" cy="110" rx="7" ry="4.5" fill="${C.blush}" opacity="0.28"/>
-    <ellipse cx="125" cy="110" rx="8" ry="5" fill="${C.blush}" opacity="0.32"/>
-    <path d="M100 100q-3 7 1 9q3 1 5-1" fill="none" stroke="${C.skinShade}" stroke-width="2" stroke-linecap="round"/>
-    <path d="M100 118c4-4 10-5 14-2 3 2 3 6 0 8-4 3-10 2-14-2-2-2-2-3 0-4z" fill="${C.lips}"/>
-    <path d="M101 120q6 1 12-1" fill="none" stroke="${C.lipsShade}" stroke-width="1.4" stroke-linecap="round"/>
-    <ellipse cx="108" cy="117.6" rx="2.6" ry="1" fill="#fff" opacity="0.35"/>
+    <!-- cheeks, a small nose and a pout to one side -->
+    <ellipse cx="73" cy="117" rx="8" ry="5" fill="${C.blush}" opacity="0.28"/>
+    <ellipse cx="126" cy="117" rx="9.5" ry="6" fill="${C.blush}" opacity="0.34"/>
+    <path d="M99 109q-2 5 1 7q2 1 4 0" fill="none" stroke="${C.skinShade}" stroke-width="2" stroke-linecap="round"/>
+    <path d="M102 125c3-4 10-5 13-1 2 3 1 6-2 7-4 2-9 1-11-2-1-1-1-3 0-4z" fill="${C.lips}"/>
+    <path d="M103.5 127q5 1.5 10.5 0" fill="none" stroke="${C.lipsShade}" stroke-width="1.3" stroke-linecap="round"/>
+    <ellipse cx="109" cy="124.6" rx="2.6" ry="0.9" fill="#fff" opacity="0.4"/>
   </g>
 </svg>`;
