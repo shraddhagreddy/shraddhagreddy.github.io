@@ -1,7 +1,7 @@
-import { profile, skills, projects, experience, fun, resume } from "./data.js?v=3";
-import { reply, EXAMPLES } from "./brain.js?v=3";
-import { startMotion } from "./motion.js?v=3";
-import { ART } from "./art.js?v=3";
+import { profile, skills, projects, experience, fun, resume } from "./data.js?v=4";
+import { reply, EXAMPLES } from "./brain.js?v=4";
+import { startMotion } from "./motion.js?v=4";
+import { ART } from "./art.js?v=4";
 
 const $ = (sel) => document.querySelector(sel);
 const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
@@ -53,8 +53,8 @@ const icon = (name) => {
    Static content
    ============================================================ */
 const initials = profile.name.split(" ").filter(Boolean).map((w) => w[0]).filter((_, i, a) => i === 0 || i === a.length - 1).join("");
-// My own emoji avatar (assets/memoji.jpg), loaded next to this script.
-const MEMOJI = new URL("./memoji.jpg", import.meta.url).href;
+// My own emoji avatar (assets/memoji.png), loaded next to this script.
+const MEMOJI = new URL("./memoji.png", import.meta.url).href;
 const avatarFace = () => el("img", { class: "memoji", src: profile.avatar || MEMOJI, alt: "" });
 
 $("#hero-name").textContent = profile.short;

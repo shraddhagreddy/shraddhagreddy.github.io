@@ -22,7 +22,7 @@ The landing screen works like a chat. Ask a question, or tap one of the five qui
 
 ## Editing
 
-All content (profile, projects, skills, experience and interests) lives in [`assets/data.js`](assets/data.js). Add a project there and it appears in the chat answers, the project grid, the skills map and the command menu. The optional `problem`, `results` and `next` fields fill the case-study parts of its window. Resume facts for the chat (education, Nokia, awards, community) live in `resume` in the same file. The avatar is `assets/memoji.jpg`; set `profile.avatar` to another image path to replace it.
+All content (profile, projects, skills, experience and interests) lives in [`assets/data.js`](assets/data.js). Add a project there and it appears in the chat answers, the project grid, the skills map and the command menu. The optional `problem`, `results` and `next` fields fill the case-study parts of its window. Resume facts for the chat (education, Nokia, awards, community) live in `resume` in the same file. The avatar is `assets/memoji.png`; set `profile.avatar` to another image path to replace it.
 
 ## Running locally
 
@@ -42,7 +42,7 @@ assets/app.js       chat view, project window, skills map, filters, command menu
 assets/brain.js     understands questions and writes the chat's answers
 assets/motion.js    neural-network background and card tilt
 assets/art.js       animated SVG illustrations for the project cards
-assets/memoji.jpg   my emoji avatar
+assets/memoji.png   my emoji avatar
 assets/styles.css   layout and styling
 assets/og.png       link-preview image
 tools/make_og_image.py  redraws og.png (needs Pillow and the Inter font)
